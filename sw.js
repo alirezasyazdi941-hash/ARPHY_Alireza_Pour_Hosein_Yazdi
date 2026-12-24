@@ -1,5 +1,5 @@
 /* Alireza Yazdi LM — کار آفلاین. بعد از هر تغییر، VERSION را یک عدد بالا ببر. */
-const VERSION = 'aylm-v18.3';
+const VERSION = 'aylm-v18.4';
 const FILES = [
  "./",
  "agent-executor.js",
@@ -7,6 +7,7 @@ const FILES = [
  "alireza-yazdi-mini.bin",
  "alireza-yazdi-mini.json",
  "app.js",
+ "arfy-widget.js",
  "idb-store.js",
  "memory-samples.js",
  "apple-touch-icon.png",
