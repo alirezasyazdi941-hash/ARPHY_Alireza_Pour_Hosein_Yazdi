@@ -63,3 +63,6 @@ Parser: `fa-lex.js` (normalize, verbs), `fa-parse.js` (roles), `fa-logic.js` (fi
 
 ## Assistant tree
 `agents.js`: nested assistants with synonyms, negation and live tests. Chat: `دستیارها`, `مسیر: …`, `آزمایش دستیارها`. Test: `node test-agents.js`
+
+## Chat layer
+`app.js` only wires modules. `chat-controller.js` runs one message through the ordered steps in `chat-steps.js` (first non-null answer wins). `chat-intents.js` handles greetings; `chat-view.js` draws messages; `chat-book.js`, `chat-files.js`, `chat-chips.js`, `chat-settings.js` cover the rest. To add a capability, write a step returning `{ reply, finish: 'agent' }` or `null` and place it in the list at the end of `chat-steps.js`. Test: `node test-chat.js`

@@ -87,3 +87,8 @@ dialog label.chk{display:flex!important;gap:10px;align-items:center;min-height:4
 .cv-files summary small{color:var(--mut)}
 #canvas .cv-files textarea{display:block;width:100%;height:48vh;flex:none;border:0;border-radius:0;font-size:13px}
 .cv-errors{max-height:22vh;overflow:auto;background:#3f1220;color:#fecdd3;border-radius:12px;padding:10px;font-size:13px;white-space:pre-wrap;unicode-bidi:plaintext}
+
+/* دستیار گفتگو */
+.fb{margin-top:6px;margin-inline-end:6px}
+.msg.busy .txt::after{content:' ●';color:var(--c1);animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}

@@ -157,7 +157,7 @@
         const h = { 'Content-Type': 'application/json' };
         if (cfg.key) h.Authorization = 'Bearer ' + cfg.key;
         const msgs = [
-          { role: 'system', content: 'تو آرفی (ARPHY) هستی. فارسی، دقیق، ساختارمند، مستند به منبع و صادق جواب بده.' },
+          { role: 'system', content: 'تو Alireza Yazdi LM هستی. فارسی، دقیق، ساختارمند، مستند به منبع و صادق جواب بده.' },
           ...recentTurns.slice(-16),
           ...(last ? [{ role: 'user', content: last }] : [])
         ];
