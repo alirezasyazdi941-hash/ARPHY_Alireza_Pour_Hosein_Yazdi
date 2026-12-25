@@ -88,7 +88,7 @@
   const book = ChatBook.create({ view, conversation, models });
   const chat = ChatController.create({
     conversation, view,
-    steps: ChatSteps.create({ view, conversation, models, memory: memoryManager, bot, learner, executor: agentExecutor, book, bookSay: book.say }),
+    steps: ChatSteps.create({ view, conversation, models, memory: memoryManager, bot, learner, executor: agentExecutor, book, bookSay: book.say, brain: BrainSetup.create() }),
     files: ChatFiles.create({ view, conversation, models, bot, bookSay: book.say }),
     score: (reply, q) => ASSISTANT.scoreResponse(reply, q),
     route: q => AGENTS.route(q),

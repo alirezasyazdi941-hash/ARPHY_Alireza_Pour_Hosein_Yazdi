@@ -10,15 +10,15 @@
 
   // هر نیت: عبارت‌ها (نرمال‌شده) و جواب. ترتیب آرایه = اولویت جواب.
   const INTENTS = [
-    { name: 'howAreYou', reply: 'ممنون، خوبم و آماده‌ام 🙂 تو چطوری؟ چه کاری برایت انجام بدهم؟',
+    { name: 'howAreYou', en: "I'm fine, thanks. How can I help?", reply: 'ممنون، خوبم و آماده‌ام 🙂 تو چطوری؟ چه کاری برایت انجام بدهم؟',
       phrases: ['خوبی', 'خوبین', 'خوبید', 'خوب هستی', 'خوب هستید', 'حالت خوبه', 'حالت چطوره', 'حال شما چطوره', 'حال شما', 'چطوری', 'چطورین', 'چطورید', 'چطور هستی', 'چه خبر', 'how are you'] },
-    { name: 'identity', reply: 'من دستیار گفتگوی Alireza Yazdi LM هستم و داخل مرورگر خودت اجرا می‌شوم. در ریاضی، منطق، دستور زبان، کدنویسی و منابعی که اضافه کنی کمک می‌کنم.',
+    { name: 'identity', en: "I'm the Alireza Yazdi LM assistant, running in your browser.", reply: 'من دستیار گفتگوی Alireza Yazdi LM هستم و داخل مرورگر خودت اجرا می‌شوم. در ریاضی، منطق، دستور زبان، کدنویسی و منابعی که اضافه کنی کمک می‌کنم.',
       phrases: ['تو کی هستی', 'تو کیستی', 'کی هستی', 'اسمت چیه', 'اسم تو چیست', 'خودتو معرفی کن', 'خودت را معرفی کن'] },
-    { name: 'thanks', reply: 'خواهش می‌کنم 🌱',
+    { name: 'thanks', en: "You're welcome.", reply: 'خواهش می‌کنم 🌱',
       phrases: ['ممنون', 'ممنونم', 'مرسی', 'متشکرم', 'سپاس', 'دمت گرم', 'thanks', 'thank you'] },
-    { name: 'bye', reply: 'خداحافظ 👋 هر وقت خواستی برگرد.',
+    { name: 'bye', en: 'Goodbye!', reply: 'خداحافظ 👋 هر وقت خواستی برگرد.',
       phrases: ['خداحافظ', 'خدانگهدار', 'بدرود', 'فعلا', 'شب بخیر', 'bye'] },
-    { name: 'hello', reply: 'سلام 👋 چی در ذهنت است؟',
+    { name: 'hello', en: 'Hello! What is on your mind?', reply: 'سلام 👋 چی در ذهنت است؟',
       phrases: ['سلام', 'سلام علیکم', 'درود', 'های', 'صبح بخیر', 'روز بخیر', 'عصر بخیر', 'وقت بخیر', 'hi', 'hello'] }
   ];
   const FILLERS = ['جان', 'جون', 'عزیز', 'دوست من', 'ربات', 'دستیار', 'و'];
@@ -46,8 +46,9 @@
     const names = detect(text);
     if (!names.length) return null;
     // «سلام خوبی؟» → سلام + جواب احوال‌پرسی
-    const main = INTENTS.find(i => i.name === names[0]).reply;
-    const hello = names.includes('hello') && names[0] !== 'hello' && names[0] !== 'bye';
+    const english = !/[\u0600-\u06ff]/.test(text);
+    const main = INTENTS.find(i => i.name === names[0])[english ? 'en' : 'reply'];
+    const hello = !english && names.includes('hello') && names[0] !== 'hello' && names[0] !== 'bye';
     return { text: (hello ? 'سلام 👋 ' : '') + main, src: 'گفتگو', steps: ['گفتگوی روزمره'], confidence: 0.99 };
   }
 

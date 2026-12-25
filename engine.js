@@ -85,7 +85,7 @@
   }
 
   function tryDate(q) {
-    if (!/امروز|تاریخ|ساعت چند/.test(norm(q)) || norm(q).length > 45) return null;
+    if (!/امروز|تاریخ(?!چه| هوش)|ساعت چند/.test(norm(q)) || norm(q).length > 45) return null;
     const d = new Date(), f = (l, o) => new Intl.DateTimeFormat(l, o || { dateStyle: 'full' }).format(d);
     if (/ساعت/.test(q)) return { text: 'ساعت **' + f('fa-IR', { timeStyle: 'short' }) + '**', steps: ['خواندن ساعت دستگاه'] };
     return { text: `شمسی: **${f('fa-IR-u-ca-persian')}**\nقمری: **${f('fa-IR-u-ca-islamic-umalqura')}** (تقریبی)\nمیلادی: **${f('en-GB')}**`, steps: ['خواندن تاریخ دستگاه', 'تبدیل به سه تقویم'] };

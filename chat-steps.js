@@ -3,7 +3,7 @@
      finish: 'agent' امتیازدهی + نام دستیار در استدلال | 'web' امتیازدهی | 'main' امتیازدهی + حافظهٔ گفتگو
      art:    اگر true، کد ساخته‌شده خودکار در کنواس باز شود */
 (function (root) {
-  function create({ view, conversation, models, memory, bot, learner, executor, book, bookSay }) {
+  function create({ view, conversation, models, memory, bot, learner, executor, book, bookSay, brain }) {
     const agent = (reply, art) => reply ? { reply, finish: 'agent', art: !!art && !!reply.art } : null;
 
     /** سلام، تشکر، خداحافظی… پیش از همهٔ موتورها، مگر کاربر خودش جوابی یاد داده باشد */
@@ -11,6 +11,14 @@
       const key = s => HYB.norm(String(s).replace(/[؟?!.]/g, '')).trim();
       if (bot.memory.taught.some(t => !t.note && key(t.q) === key(raw))) return null;
       return agent(ChatIntents.reply(raw));
+    }
+
+    /** مغز: فهم نیت، رأی دستیارها و اجرای فقط برگزیده‌ها. اگر کسی مطمئن نبود، زنجیرهٔ کامل ادامه می‌دهد */
+    async function experts({ raw }) {
+      const key = s => HYB.norm(String(s).replace(/[؟?!.]/g, '')).trim();
+      if (bot.memory.taught.some(t => !t.note && key(t.q) === key(raw))) return null;
+      const reply = await brain.handle(BrainIntent.analyze(raw));
+      return reply ? { reply, finish: 'web' } : null;
     }
 
     /** برنامه‌ریز چندنیتی (DAG) و حل‌کننده‌های شرطی/شمارشی */
@@ -97,9 +105,9 @@
       const unclear = !proved && !command && ASSISTANT.explain(q);
       const activeCtx = conversation.getActiveContext();
       const own_src = !proved && !unclear && !command && !own && !/کتاب|صفحه/.test(q)
-        ? EVIDENCE.annotate(q, (activeCtx && SOURCES.within(q, activeCtx)) || SOURCES.answer(q), allSources)
+        ? Quality.filter(EVIDENCE.annotate(q, (activeCtx && SOURCES.within(q, activeCtx)) || SOURCES.answer(q), allSources))
         : null;
-      const fromPdf = BOOK.command(q, bookSay()) || (!math && !unclear && !command && !own && !HYB.smalltalk(q) ? await book.answer(q) : null);
+      const fromPdf = BOOK.command(q, bookSay()) || (!math && !unclear && !command && !own && !HYB.smalltalk(q) ? Quality.filter(await book.answer(q)) : null);
       const cited = own_src && fromPdf?.pages ? { ...own_src, pages: fromPdf.pages } : own_src;
       const st = models.getStatus();
 
@@ -142,7 +150,7 @@
       return { reply: r, finish: 'main' };
     }
 
-    return [greeting, planner, assistants, why, basics, web, reasoning];
+    return [greeting, experts, planner, assistants, why, basics, web, reasoning];
   }
 
   root.ChatSteps = { create };
