@@ -35,7 +35,8 @@
         for (const step of steps) {
           const out = await step(ctx);
           if (!out) continue;
-          publish(FINISH[out.finish](out.reply, u, q, followed), u.text);
+          const done = FINISH[out.finish](out.reply, u, q, followed);
+          publish(typeof Tone === 'undefined' ? done : Tone.apply(done, u.text), u.text);
           if (out.art) openArt(out.reply.art);
           return;
         }

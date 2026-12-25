@@ -3,39 +3,9 @@
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports;
   const Brain = node ? require('./brain.js') : root.Brain;
+  const Translator = node ? require('./translator.js') : root.Translator;
   const norm = (node ? require('./brain-intent.js') : root.BrainIntent).normalize;
   const clean = s => norm(s).replace(/[؟?!.«»"'():]/g, ' ').replace(/\s+/g, ' ').trim();
-
-  /* ---- واژه‌نامه ---- */
-  const ASK = [
-    /^(?:معنی|ترجمه(?:ی)?) (?:کلمه |واژه |عبارت )?(.+?)(?: (?:به|در) (?:انگلیسی|فارسی))?(?: (?:چیست|چیه|چی می ?شود|چی میشه))?$/,
-    /^(.+?) (?:به|در) (?:زبان )?(?:انگلیسی|فارسی) (?:چی|چه) .*$/,
-    /^(.+?) (?:به|در) (?:انگلیسی|فارسی)$/,
-    /^(?:translate|meaning of) (.+?)(?: (?:to|into|in) (?:english|persian|farsi))?$/,
-    /^what does (.+?) mean.*$/,
-    /^how do you say (.+?) in (?:english|persian|farsi)$/,
-    /^(.+?) (?:in|to) (?:persian|farsi|english)$/,
-    /^(.+?) یعنی (?:چه|چی)$/
-  ];
-  const wanted = a => {
-    const t = clean(a.raw.replace(/:/g, ' '));
-    for (const re of ASK) { const m = re.exec(t); if (m) return m[1].trim(); }
-    return null;
-  };
-
-  const dictionary = load => ({
-    id: 'dictionary', title: 'واژه‌نامه',
-    bid: a => { const w = wanted(a); return !w ? 0 : /[a-z]/.test(w) || a.flags.has('translate') && !/یعنی/.test(a.text) ? 0.9 : 0.55; },
-    async run(a) {
-      const word = wanted(a), { pairs } = await load('lex-fa-en.json');
-      const english = /^[a-z]/.test(word);
-      const found = [...new Set(pairs.filter(p => norm(p[english ? 1 : 0]) === word).map(p => p[english ? 0 : 1]))];
-      if (found.length) return { text: `«${word}» ← **${found.join('، ')}**`, confidence: 0.95, steps: ['جستجو در واژه‌نامهٔ داخلی'], src: 'واژه‌نامه' };
-      // «X یعنی چی» شاید سؤال دانشی باشد؛ به مسیرهای بعدی واگذار شود
-      if (/یعنی/.test(a.text) || /معنی/.test(a.text) && !/انگلیسی|فارسی/.test(a.text)) return null;
-      return { text: `«${word}» در واژه‌نامهٔ داخلی (${pairs.length} مدخل) نیست. ترجمهٔ حدسی نمی‌دهم.\nمی‌توانی یادم بدهی:\n\`یاد بگیر: ${a.raw} = جواب\``, confidence: 0.6, src: 'واژه‌نامه', unknown: true };
-    }
-  });
 
   /* ---- مترادف، متضاد و معنی فارسی ---- */
   const LEX = [
@@ -169,8 +139,8 @@
   function create(load) {
     return Brain.group({
       id: 'language', title: 'زبان',
-      can: ['مترادف، متضاد و معنی: `مترادف شادی` ، `متضاد دانا` ، `معنی رخسار`', 'ترجمهٔ واژه و عبارت کوتاه: `سلام به انگلیسی` ، `meaning of book`', 'درست‌نویسی: `املای سپاسگزار`', 'قواعد: `فرق a و an` ، `قاعده نیم‌فاصله`', 'غلط‌گیری انگلیسی: `check: he go to school`'],
-      children: [thesaurus(load), dictionary(load), spelling(load), rules(load), checker(load)]
+      can: ['مترادف، متضاد و معنی: `مترادف شادی` ، `متضاد دانا` ، `معنی رخسار`', 'ترجمهٔ واژه و متن کامل: `سلام به انگلیسی` ، `ترجمه به انگلیسی: متن تو` (متن بلند آنلاین)', 'درست‌نویسی: `املای سپاسگزار`', 'قواعد: `فرق a و an` ، `قاعده نیم‌فاصله`', 'غلط‌گیری انگلیسی: `check: he go to school`'],
+      children: [thesaurus(load), Translator.expert(load), spelling(load), rules(load), checker(load)]
     });
   }
 

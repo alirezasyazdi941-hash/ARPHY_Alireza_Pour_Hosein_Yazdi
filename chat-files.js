@@ -72,7 +72,7 @@
         r.steps = ['ارسال تصویر به مدل بینایی'];
       } else if (all) {
         const ctx = conversation.getActiveContext();
-        r = solveText(q, all) || (q && SOURCES.within(q, ctx));
+        r = (await Translator.file(q, all, async n => (await fetch(n)).json())) || solveText(q, all) || (q && SOURCES.within(q, ctx));
         if (!r && q && st.hasRemote) r = await models.generateRemote(q + '\n\nمتن پیوست:\n' + all.slice(0, 8000), conversation.recentTurns(10));
         if (!r) {
           const ocrInfo = texts.find(t => t.ocr)?.ocr;

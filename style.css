@@ -14,7 +14,7 @@ main{flex:1;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:co
 .ai{align-self:flex-end;border-start-end-radius:6px}
 .rim{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--c1),#ffffff12 25%,var(--c2) 50%,#ffffff12 75%,var(--c3),var(--c1)) border-box;animation:spin 6s linear infinite;box-shadow:0 0 22px #8b5cf626}
 .ai.rim{animation:spin 8s linear infinite}
-.msg code{font:14px ui-monospace,monospace;background:#ffffff10;border-radius:6px;padding:1px 5px;unicode-bidi:plaintext}
+.msg code{font-family:inherit;font-size:14px;background:#ffffff10;border-radius:6px;padding:1px 5px;unicode-bidi:plaintext}
 .txt{white-space:pre-wrap;unicode-bidi:plaintext}
 details{margin-top:6px;font-size:13px;color:var(--mut)}summary{cursor:pointer;padding:4px 0}details ol{padding-inline-start:20px}
 .tag{color:var(--c1)}

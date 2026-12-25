@@ -1,5 +1,5 @@
 /* Alireza Yazdi LM — کار آفلاین. بعد از هر تغییر، VERSION را یک عدد بالا ببر. */
-const VERSION = 'aylm-v18.6';
+const VERSION = 'aylm-v18.8';
 const FILES = [
  "./",
  "agent-executor.js",
@@ -22,6 +22,9 @@ const FILES = [
  "brain.js",
  "expert-core.js",
  "expert-lang.js",
+ "translator.js",
+ "tone.js",
+ "nader-lex.json",
  "brain-setup.js",
  "lex-fa-en.json",
  "lex-fa-syn.json",

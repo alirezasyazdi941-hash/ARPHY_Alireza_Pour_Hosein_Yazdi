@@ -18,6 +18,7 @@
     const brain = Brain.create();
     brain.register(ExpertCore.help(brain.experts, LEGACY));
     brain.register(ExpertLang.create(load));
+    brain.register(Tone.expert());
     brain.register(ExpertCore.math({ mathx: MATHX, core: AYLM }));
     brain.register(ExpertCore.logic({ assistant: ASSISTANT }));
     return brain;
