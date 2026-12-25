@@ -18,6 +18,7 @@
       return { text, from, to: code(to) || (from === 'fa' ? 'en' : 'fa'), explicit };
     };
     const target = h => (new RegExp(`(?:به|to|into|in) (?:زبان )?(${ANY})`, 'i').exec(h) || [])[1];
+    if (/^(?:لطفا )?(?:این )?(?:(?:متن|فایل) )?(?:را |رو )?ترجمه ?(?:کن|کنید)?[.!]?$/.test(s)) return null;
     let m = /^([^:\n]{0,70}?(?:ترجمه|translate)[^:\n]{0,40}?)(?::|\n)([\s\S]+)$/i.exec(s);
     if (m) return make(m[2], target(m[1]), m[1]);
     m = new RegExp(`^([\\s\\S]+?)\\s+(?:را |رو )?(?:(?:به|در) (?:زبان )?(${ANY}) )?ترجمه ?(?:کن|کنید)[.!]?$`).exec(s);
